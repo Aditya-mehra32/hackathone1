@@ -1,0 +1,115 @@
+<!-- Combined index.html with embedded CSS and JS -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICGuard - IC Verification</title>
+    <style>
+        /* Embedded CSS */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 24px;
+        }
+        header, footer {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        h1 {
+            margin: 0 0 8px 0;
+            color: #2c3e50;
+        }
+        .upload-section {
+            margin-bottom: 32px;
+        }
+        input[type="file"] {
+            margin-bottom: 12px;
+        }
+        button {
+            background: #2980b9;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        button:hover {
+            background: #1c5980;
+        }
+        #result-section {
+            margin-top: 24px;
+            padding: 16px;
+            background: #eaf6ff;
+            border-radius: 6px;
+        }
+        .hidden {
+            display: none;
+        }
+        #report-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #2980b9;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ICGuard</h1>
+            <p>Automated Optical Inspection for Integrated Circuits</p>
+        </header>
+        <main>
+            <div class="upload-section">
+                <h2>Upload IC Image for Verification</h2>
+                <form id="upload-form" enctype="multipart/form-data">
+                    <input type="file" id="image-input" name="image" accept="image/*" required>
+                    <button type="submit">Analyze Image</button>
+                </form>
+            </div>
+            <div id="result-section" class="hidden">
+                <h2>Analysis Result</h2>
+                <div id="result-content">
+                    <p><strong>Filename:</strong> <span id="result-filename"></span></p>
+                    <p><strong>Result:</strong> <span id="result-status"></span></p>
+                    <p><strong>Confidence:</strong> <span id="result-confidence"></span></p>
+                    <p><strong>Timestamp:</strong> <span id="result-timestamp"></span></p>
+                    <a id="report-link" href="#" target="_blank">Download PDF Report</a>
+                </div>
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2025 ICGuard BY DEVRATH</p>
+        </footer>
+    </div>
+    <script>
+        // Embedded JavaScript
+        document.getElementById('upload-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('image-input');
+            if (!fileInput.files.length) return;
+
+            // Simulate analysis result for demo purposes
+            const file = fileInput.files[0];
+            document.getElementById('result-filename').textContent = file.name;
+            document.getElementById('result-status').textContent = "Authentic"; // or "Counterfeit"
+            document.getElementById('result-confidence').textContent = "98.7%";
+            document.getElementById('result-timestamp').textContent = new Date().toLocaleString();
+            document.getElementById('report-link').href = "#"; // Replace with actual PDF link if available
+
+            document.getElementById('result-section').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
